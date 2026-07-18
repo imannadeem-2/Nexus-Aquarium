@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marine Animals </title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght=300;400;500;600&family=Playfair+Display:wght=600;700&display=swap" rel="stylesheet">
+    
+    <!-- Bootstrap CSS & Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* Global Reset & Base Styles */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #031221 !important; 
+            color: #cbd5e1;
+            overflow-x: hidden;
+        }
+        .serif-title {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* --- 100% RESPONSIVE SMART NAVBAR STYLES --- */
+        .custom-nav {
+            background: linear-gradient(90deg, #060728, #06083a, #031f35);
+            padding: 12px 0;
+            position: sticky;
+            top: 0;
+            z-index: 9999;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+        }
+        .custom-nav-container {
+            max-width: 1240px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+        .custom-logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: #ffffff !important;
+            text-decoration: none;
+            z-index: 10001;
+        }
+        
+        /* Desktop Menu Rules */
+        .custom-menu {
+            display: flex;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            gap: 20px;
+            align-items: center;
+            transition: all 0.3s ease-in-out;
+        }
+        .custom-menu a {
+            color: rgba(255, 255, 255, 0.75) !important;
+            text-decoration: none !important;
+            font-size: 15px;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+        .custom-menu a:hover {
+            color: #00d4ff !important;
+        }
+        .custom-menu a.active {
+            color: #00d4ff !important;
+            font-weight: 700;
+        }
+
+        /* Hamburger Drawer Icon on Mobile */
+        .menu-toggle-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 28px;
+            cursor: pointer;
+            z-index: 10001;
+        }
+
+        /* Mobile Responsive View Breakpoint (992px) */
+        @media (max-width: 992px) {
+            .menu-toggle-btn {
+                display: block; 
+            }
+            .custom-menu {
+                position: fixed;
+                top: 0;
+                right: -100%; 
+                width: 280px;
+                height: 100vh;
+                background: #06083a;
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 90px 30px 30px 30px;
+                gap: 25px;
+                box-shadow: -5px 0 15px rgba(0,0,0,0.5);
+                overflow-y: auto;
+                z-index: 10000;
+            }
+            .custom-menu.open {
+                right: 0; 
+            }
+            .custom-menu li {
+                width: 100%;
+            }
+            .custom-menu li a {
+                display: block;
+                font-size: 18px;
+                padding: 5px 0;
+            }
+        }
+
+        /* --- FOOTER STYLES --- */
+        footer {
+            margin-top: 60px;
+            background: linear-gradient(90deg, #060728, #06083a, #031f35);
+            color: white;
+        }
+        footer a {
+            text-decoration: none !important;
+            color: rgba(255, 255, 255, 0.6) !important;
+            transition: 0.2s;
+        }
+        footer a:hover {
+            color: #00d4ff !important;
+        }
+
+        /* --- DASHBOARD FILTER BUTTONS & CARD ANIMATIONS --- */
+        .filter-btn.active {
+            background-color: #06b6d4;
+            color: #0f172a;
+            border-color: #06b6d4;
+            box-shadow: 0 0 15px rgba(6, 182, 212, 0.4);
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes textReveal {
+            from { letter-spacing: -0.2em; opacity: 0; }
+            to { letter-spacing: normal; opacity: 1; }
+        }
+
+        .animate-title { animation: textReveal 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards; }
+        .animate-fade-up { opacity: 0; animation: fadeInUp 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards; }
+        .delay-100 { animation-delay: 100ms; }
+        .delay-200 { animation-delay: 200ms; }
+        .delay-300 { animation-delay: 300ms; }
+
+        .card-animate {
+            opacity: 0;
+            animation: fadeInUp 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+        .btn-primary{
+            background:#00b4d8;
+            border:none;
+        }
+        .btn-primary:hover{
+            background:#0096c7;
+        }
+        .content-section {
+            opacity: 1;
+            transform: scale(1);
+            transition: opacity 0.4s ease, transform 0.4s ease;
+        }
+        .content-section.fade-out {
+            opacity: 0;
+            transform: scale(0.95) translateY(10px);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header / Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top shadow-sm py-3"
+         style="background:linear-gradient(90deg,#060728,#06083a,rgb(3, 31, 53));">
+        <div class="container">
+            <!-- Logo -->
+            <a class="navbar-brand fw-bold fs-2"
+               href="#"
+               style="font-family:Georgia, 'Times New Roman', Times, serif;">
+                🐠 NEXUS <span class="text-info">AQUARIUM</span>
+            </a>
+
+            <!-- Mobile Toggle Button -->
+            <button class="menu-toggle-btn" type="button" id="mobile-menu-trigger">
+                <i class="bi bi-list" id="menu-icon"></i>
+            </button>
+
+            <!-- Menu Links & Action Button -->
+            <ul class="custom-menu" id="nav-links-wrapper">
+                <li><a class="nav-link px-3" href="index.html">Home</a></li>
+                <li><a href="index.html">About</a></li>
+                <li><a href="marine.animals..html" class="active">Marine Animals</a></li>
+                <li><a href="species info.html">Species Info</a></li>
+                <li><a href="events.html">Events</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="timing.html">Timings</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a class="nav-link px-3" href="feedback.html">Feedback</a></li>
+                <li>
+                    <a href="booking(1).html" class="btn btn-primary rounded-pill px-4 fw-bold">
+                        🎟 Book Events
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content Wrapper -->
+    <main class="py-16 px-6 md:px-16 lg:px-24">
+        <div class="max-w-7xl mx-auto">
+            <!-- Top Header Section -->
+            <header class="mb-12">
+                <div class="flex items-center gap-2 text-cyan-400 text-xs font-semibold tracking-widest uppercase mb-4 animate-fade-up">
+                    <span class="w-4 h-[1px] bg-cyan-400"></span> Marine Animals
+                </div>
+                <h1 class="serif-title text-4xl md:text-5xl text-white font-bold leading-tight max-w-xl mb-4 animate-title delay-100">
+                    Twelve habitats. Three classes of animal.
+                </h1>
+                <p class="text-slate-400 text-sm md:text-base max-w-2xl leading-relaxed animate-fade-up delay-200">
+                    Browse by class to see who's currently on view — every profile includes habitat notes and one fact our keepers actually get asked about.
+                </p>
+            </header>
+
+            <!-- Filter Tabs/Buttons -->
+            <div class="flex flex-wrap gap-3 mb-10 animate-fade-up delay-300" id="filter-controls">
+                <button class="filter-btn active border border-slate-700 text-slate-300 px-5 py-2 rounded-full text-xs font-medium transition duration-300 hover:bg-slate-800" data-filter="all">
+                    All Species
+                </button>
+                <button class="filter-btn border border-slate-700 text-slate-300 px-5 py-2 rounded-full text-xs font-medium transition duration-300 hover:bg-slate-800" data-filter="section-fish">
+                    Fish Species
+                </button>
+                <button class="filter-btn border border-slate-700 text-slate-300 px-5 py-2 rounded-full text-xs font-medium transition duration-300 hover:bg-slate-800" data-filter="section-mammals">
+                    Mammals
+                </button>
+                <button class="filter-btn border border-slate-700 text-slate-300 px-5 py-2 rounded-full text-xs font-medium transition duration-300 hover:bg-slate-800" data-filter="section-reptiles">
+                    Reptiles
+                </button>
+            </div>
+
+            <!-- Content Container -->
+            <div id="content-container">
+
+                <!-- ================= FISH SECTION ================= -->
+                <section id="section-fish" class="content-section mb-14">
+                    <h2 class="text-xs text-slate-500 mb-6 font-medium tracking-wider uppercase">3 residents on view in this class: Fish</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        
+                        <!-- Card 1: Clown Fish -->
+                        <div class="card-animate bg-[#051a2e] border border-slate-800/60 rounded-xl p-6 flex flex-col justify-between transition-all duration-500 hover:-translate-y-2 hover:border-cyan-500/40 hover:shadow-2xl hover:shadow-cyan-950/40 group" style="animation-delay: 100ms; opacity: 1;">
+                            <div>
+                                <div class="flex justify-between items-start mb-4">
+                                    <span class="bg-[#07243c] text-cyan-400 text-[10px] font-bold tracking-wider px-2.5 py-1 rounded-md uppercase border border-cyan-900/40">Fish</span>
+                                </div>
+                                <div class="w-full aspect-[4/3] rounded-xl overflow-hidden mb-6 bg-[#041526] relative">
+                                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTDraZBw3zgEu5h1JpWjXU8RUgODdqzN9nsiNnf7xKiidouId70GOFeITKQ&s=10" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" alt="Clown Fish">
+                                </div>
+                                <h3 class="serif-title text-xl text-white font-bold mb-1 transition-colors duration-300 group-hover:text-cyan-300">Clown Fish</h3>
+                                <p class="text-xs text-slate-400 mb-5">Coral reef anemones • <span class="text-cyan-400">Reef Edge, Tank 04</span></p>
+                            </div>
+                            <p class="text-xs text-slate-400 border-t border-slate-800/80 pt-4 leading-relaxed">
+                                <strong class="text-cyan-400 text-[10px] tracking-wider uppercase font-bold mr-1">Fact</strong> Born male — can switch sex to become the dominant female.
+                            </p>
+                        </div>
+
+                        <!-- Card 2: Angel Fish -->
+                        <div class="card-animate bg-[#051a2e] border border-slate-800/60 rounded-xl p-6 flex flex-col justify-between transition-all duration-500 hover:-translate-y-2 hover:border-cyan-500/40 hover:shadow-2xl hover:shadow-cyan-950/40 group" style="animation-delay: 200ms; opacity: 1;">
+                            <div>
+                                <div class="flex justify-between items-start mb-4">
+                                    <span class="bg-[#07243c] text-cyan-400 text-[10px] font-bold tracking-wider px-2.5 py-1 rounded-md uppercase border border-cyan-900/40">Fish</span>
+                                </div>
+                                <div class="w-full aspect-[4/3] rounded-xl overflow-hidden mb-6 bg-[#041526]">
+                                    <img src="https://media.istockphoto.com/id/1866232376/photo/blue-marbled-angelfish-in-a-tropical-freshwater-aquarium.jpg?s=612x612&w=0&k=20&c=CsJVvFfHWwLh5hZb1TuQYyAwgDkrhLzWQOKIhi-aVs8=" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" alt="Angel Fish">
+                                </div>
+                                <h3 class="serif-title text-xl text-white font-bold mb-1 transition-colors duration-300 group-hover:text-cyan-300">Angel Fish</h3>
+                                <p class="text-xs text-slate-400 mb-5">Shallow reef shelves • <span class="text-cyan-400">Coral Walk, Tank 06</span></p>
+                            </div>
+                            <p class="text-xs text-slate-400 border-t border-slate-800/80 pt-4 leading-relaxed">
+                                <strong class="text-cyan-400 text-[10px] tracking-wider uppercase font-bold mr-1">Fact</strong> Pairs mate for life and defend territory together.
+                            </p>
+                        </div>
+
+                        <!-- Card 3: Lion Fish -->
+                        <div class="card-animate bg-[#051a2e] border border-slate-800/60 rounded-xl p-6 flex flex-col justify-between transition-all duration-500 hover:-translate-y-2 hover:border-cyan-500/40 hover:shadow-2xl hover:shadow-cyan-950/40 group" style="animation-delay: 300ms; opacity: 1;">
+                            <div>
+                                <div class="flex justify-between items-start mb-4">
+                                    <span class="bg-[#07243c] text-cyan-400 text-[10px] font-bold tracking-wider px-2.5 py-1 rounded-md uppercase border border-cyan-900/40">Fish</span>
+                                </div>
+                                <div class="w-full aspect-[4/3] rounded-xl overflow-hidden mb-6 bg-[#041526]">
+                                    <img src="https://www.abyssaquatics.co.uk/wp-content/uploads/2020/08/VOLITAN.jpg" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" alt="Lion Fish">
+                                </div>
+                                <h3 class="serif-title text-xl text-white font-bold mb-1 transition-colors duration-300 group-hover:text-cyan-300">Lion Fish</h3>
+                                <p class="text-xs text-slate-400 mb-5">Rocky reef crevices • <span class="text-cyan-400">Deep Trench, Tank 11</span></p>
+                            </div>
+                            <p class="text-xs text-slate-400 border-t border-slate-800/80 pt-4 leading-relaxed">
+                                <strong class="text-cyan-400 text-[10px] tracking-wider uppercase font-bold mr-1">Fact</strong> Its 18 fin spines deliver venom, used only in defense.
+                            </p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ================= MAMMALS SECTION ================= -->
+                <section id="section-mammals" class="content-section mb-14">
+                    <h2 class="text-xs text-slate-500 mb-6 font-medium tracking-wider uppercase">3 residents on view in this class: Mammals</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        
+                        <!-- Card 1: Bottlenose Dolphin -->
+                        <div class="card-animate bg-[#051a2e] border border-slate-800/60 rounded-xl p-6 flex flex-col justify-between transition-all duration-500 hover:-translate-y-2 hover:border-cyan-500/40 hover:shadow-2xl hover:shadow-cyan-950/40 group" style="animation-delay: 100ms; opacity: 1;">
+                            <div>
+                                <div class="flex justify-between items-start mb-4">
+                                    <span class="bg-[#07243c] text-cyan-400 text-[10px] font-bold tracking-wider px-2.5 py-1 rounded-md uppercase border border-cyan-900/40">Mammal</span>
+                                </div>
+                                <div class="w-full aspect-[4/3] rounded-xl overflow-hidden mb-6 bg-[#041526]">
+                                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ5yQSQQSe4wtR4A3SKMgSXVGz4wVxcCoS2C2Qxg-9Kayy78ZKNdLoyjzlm&s=10" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" alt="Bottlenose Dolphin">
+                                </div>
+                                <h3 class="serif-title text-xl text-white font-bold mb-1 transition-colors duration-300 group-hover:text-cyan-300">Bottlenose Dolphin</h3>
+                                <p class="text-xs text-slate-400 mb-5">Coastal waters • <span class="text-cyan-400">Ocean Bay, Habitat 02</span></p>
+                            </div>
+                            <p class="text-xs text-slate-400 border-t border-slate-800/80 pt-4 leading-relaxed">
+                                <strong class="text-cyan-400 text-[10px] tracking-wider uppercase font-bold mr-1">Fact</strong> Dolphins have signature whistles that work like names.
+                            </p>
+                        </div>
+
+                        <!-- Card 2: Harbor Seal -->
+                        <div class="card-animate bg-[#051a2e] border border-slate-800/60 rounded-xl p-6 flex flex-col justify-between transition-all duration-500 hover:-translate-y-2 hover:border-cyan-500/40 hover:shadow-2xl hover:shadow-cyan-950/40 group" style="animation-delay: 200ms; opacity: 1;">
+                            <div>
+                                <div class="flex justify-between items-start mb-4">
+                                    <span class="bg-[#07243c] text-cyan-400 text-[10px] font-bold tracking-wider px-2.5 py-1 rounded-md uppercase border border-cyan-900/40">Mammal</span>
+                                </div>
+                                <div class="w-full aspect-[4/3] rounded-xl overflow-hidden mb-6 bg-[#041526]">
+                                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSPGax_hyX6qeKLUx9aS5DascfkcViMrH6zXn_sWrEmsw&s=10" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" alt="Harbor Seal">
+                                </div>
+                                <h3 class="serif-title text-xl text-white font-bold mb-1 transition-colors duration-300 group-hover:text-cyan-300">Harbor Seal</h3>
+                                <p class="text-xs text-slate-400 mb-5">Rocky coastlines • <span class="text-cyan-400">Seal Cove, Habitat 05</span></p>
+                            </div>
+                            <p class="text-xs text-slate-400 border-t border-slate-800/80 pt-4 leading-relaxed">
+                                <strong class="text-cyan-400 text-[10px] tracking-wider uppercase font-bold mr-1">Fact</strong> Seals can hold their breath for up to 30 minutes.
+                            </p>
+                        </div>
+
+                        <!-- Card 3: Sea Otter -->
+                        <div class="card-animate bg-[#051a2e] border border-slate-800/60 rounded-xl p-6 flex flex-col justify-between transition-all duration-500 hover:-translate-y-2 hover:border-cyan-500/40 hover:shadow-2xl hover:shadow-cyan-950/40 group" style="animation-delay: 300ms; opacity: 1;">
+                            <div>
+                                <div class="flex justify-between items-start mb-4">
+                                    <span class="bg-[#07243c] text-cyan-400 text-[10px] font-bold tracking-wider px-2.5 py-1 rounded-md uppercase border border-cyan-900/40">Mammal</span>
+                                </div>
+                                <div class="w-full aspect-[4/3] rounded-xl overflow-hidden mb-6 bg-[#041526]">
+                                    <img src="https://upload.wikimedia.org/wikipedia/commons/0/02/Sea_Otter_%28Enhydra_lutris%29_%2825169790524%29_crop.jpg" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" alt="Sea Otter">
+                                </div>
+                                <h3 class="serif-title text-xl text-white font-bold mb-1 transition-colors duration-300 group-hover:text-cyan-300">Sea Otter</h3>
+                                <p class="text-xs text-slate-400 mb-5">Kelp forests • <span class="text-cyan-400">Northern Bay, Habitat 07</span></p>
+                            </div>
+                            <p class="text-xs text-slate-400 border-t border-slate-800/80 pt-4 leading-relaxed">
+                                <strong class="text-cyan-400 text-[10px] tracking-wider uppercase font-bold mr-1">Fact</strong> Sea otters hold hands while sleeping so they don't drift apart.
+                            </p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ================= REPTILES SECTION ================= -->
+                <section id="section-reptiles" class="content-section mb-14">
+                    <h2 class="text-xs text-slate-500 mb-6 font-medium tracking-wider uppercase">3 residents on view in this class: Reptiles</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        
+                        <!-- Card 1: Prehistoric -->
+                        <div class="card-animate bg-[#051a2e] border border-slate-800/60 rounded-xl p-6 flex flex-col justify-between transition-all duration-500 hover:-translate-y-2 hover:border-cyan-500/40 hover:shadow-2xl hover:shadow-cyan-950/40 group" style="animation-delay: 100ms; opacity: 1;">
+                            <div>
+                                <div class="flex justify-between items-start mb-4">
+                                    <span class="bg-[#07243c] text-cyan-400 text-[10px] font-bold tracking-wider px-2.5 py-1 rounded-md uppercase border border-cyan-900/40">Reptile</span>
+                                </div>
+                                <div class="w-full aspect-[4/3] rounded-xl overflow-hidden mb-6 bg-[#041526]">
+                                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS3VI_Y3a5EOMpLUB6Uf2-fhtrxLYAE0BJrW507HwFewvwmayH8nfHorC0&s=10" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" alt="prehistoric">
+                                </div>
+                                <h3 class="serif-title text-xl text-white font-bold mb-1 transition-colors duration-300 group-hover:text-cyan-300">Prehistoric</h3>
+                                <p class="text-xs text-slate-400 mb-5">Seagrass meadows • <span class="text-cyan-400">Prehistoric Lagoon, Habitat 01</span></p>
+                            </div>
+                            <p class="text-xs text-slate-400 border-t border-slate-800/80 pt-4 leading-relaxed">
+                                <strong class="text-cyan-400 text-[10px] tracking-wider uppercase font-bold mr-1">Fact</strong> The diverse array of life forms that existed long before modern species.
+                            </p>
+                        </div>
+
+                        <!-- Card 2: Loggerhead Turtle -->
+                        <div class="card-animate bg-[#051a2e] border border-slate-800/60 rounded-xl p-6 flex flex-col justify-between transition-all duration-500 hover:-translate-y-2 hover:border-cyan-500/40 hover:shadow-2xl hover:shadow-cyan-950/40 group" style="animation-delay: 200ms; opacity: 1;">
+                            <div>
+                                <div class="flex justify-between items-start mb-4">
+                                    <span class="bg-[#07243c] text-cyan-400 text-[10px] font-bold tracking-wider px-2.5 py-1 rounded-md uppercase border border-cyan-900/40">Reptile</span>
+                                </div>
+                                <div class="w-full aspect-[4/3] rounded-xl overflow-hidden mb-6 bg-[#041526]">
+                                    <img src="https://gardencityrealty.icnd-cdn.com/wp-content/uploads/2020/06/ocean-underwater-swim-biology-turtle-sea-turtle-707787-pxhere.com_.jpg" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" alt="Loggerhead Turtle">
+                                </div>
+                                <h3 class="serif-title text-xl text-white font-bold mb-1 transition-colors duration-300 group-hover:text-cyan-300">Loggerhead Turtle</h3>
+                                <p class="text-xs text-slate-400 mb-5">Open ocean • <span class="text-cyan-400">Deep Blue, Habitat 03</span></p>
+                            </div>
+                            <p class="text-xs text-slate-400 border-t border-slate-800/80 pt-4 leading-relaxed">
+                                <strong class="text-cyan-400 text-[10px] tracking-wider uppercase font-bold mr-1">Fact</strong> They use Earth's magnetic field to navigate long distances.
+                            </p>
+                        </div>
+
+                        <!-- Card 3: Marine Iguana -->
+                        <div class="card-animate bg-[#051a2e] border border-slate-800/60 rounded-xl p-6 flex flex-col justify-between transition-all duration-500 hover:-translate-y-2 hover:border-cyan-500/40 hover:shadow-2xl hover:shadow-cyan-950/40 group" style="animation-delay: 300ms; opacity: 1;">
+                            <div>
+                                <div class="flex justify-between items-start mb-4">
+                                    <span class="bg-[#07243c] text-cyan-400 text-[10px] font-bold tracking-wider px-2.5 py-1 rounded-md uppercase border border-cyan-900/40">Reptile</span>
+                                </div>
+                                <div class="w-full aspect-[4/3] rounded-xl overflow-hidden mb-6 bg-[#041526]">
+                                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRPMhMGlvehx_FQ2pQJ6G6Pe2y0il7Pfk2XTXlw6JuoVv8V2QOd0tCbepd6&s=10" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" alt="Marine Iguana">
+                                </div>
+                                <h3 class="serif-title text-xl text-white font-bold mb-1 transition-colors duration-300 group-hover:text-cyan-300">Marine Iguana</h3>
+                                <p class="text-xs text-slate-400 mb-5">Lava shores • <span class="text-cyan-400">Galapagos Zone, Habitat 09</span></p>
+                            </div>
+                            <p class="text-xs text-slate-400 border-t border-slate-800/80 pt-4 leading-relaxed">
+                                <strong class="text-cyan-400 text-[10px] tracking-wider uppercase font-bold mr-1">Fact</strong> The only lizard that swims in the ocean to feed on algae.
+                            </p>
+                        </div>
+                    </div>
+                </section>
+
+            </div> <!-- end #content-container -->
+        </div>
+    </main>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="pt-5 pb-3">
+        <div class="container">
+            <div class="row gy-4">
+                <div class="col-lg-4">
+                    <h3 class="fw-bold">NEXUS <span class="text-info">AQUARIUM</span></h3>
+                    <p class="text-white-50">Washington City's home for marine life, learning, and conservation since 2005.</p>
+                       <div class="social-icons">
+  <a href="https://www.facebook.com" target="_blank"><i class="fab fa-facebook"></i></a>
+  <a href="https://www.instagram.com" target="_blank"><i class="fab fa-instagram"></i></a>
+  <a href="https://www.youtube.com" target="_blank"><i class="fab fa-youtube"></i></a>
+</div>
+                </div>
+                <div class="col-lg-4">
+                    <h5 class="fw-bold mb-3">Explore</h5>
+                    <div class="row">
+                        <div class="col-6">
+                            
+                            <ul class="list-unstyled">
+                                <li class="mb-2"><a href="index.html">Home</a></li>
+                                <li class="mb-2"><a href="index.html">About</a></li>
+                                <li class="mb-2"><a href="marine.animals..html">Marine Animals</a></li>
+                                <li class="mb-2"><a href="species info.html">Species Info</a></li>
+                                 <li class="mb-2"><a href="booking(1).html">booking</a></li>
+                            </ul>
+                        </div>
+                        <div class="col-6">
+                            <h5 class="fw-bold mb-3">visit</h5>
+                            <ul class="list-unstyled">
+                                <li class="mb-2"><a href="events.html">Events</a></li>
+                                <li class="mb-2"><a href="gallery.html">Gallery</a></li>
+                                <li class="mb-2"><a href="timing.html">Timings</a></li>
+                                <li class="mb-2"><a href="contact.html">Contact</a></li>
+                                      <li class="mb-2"><a href="feedback.html">feedback</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <h5 class="fw-bold mb-3">Contact</h5>
+                    <p class="mb-2 text-white-50"><i class="bi bi-geo-alt-fill text-info mr-2"></i> 14 Harbor View Road</p>
+                    <p class="mb-2 text-white-50"><i class="bi bi-telephone-fill text-info mr-2"></i> +1 (202) 555-0143</p>
+                    <p class="mb-2 text-white-50"><i class="bi bi-envelope-fill text-info mr-2"></i> info@nexusaquarium.com</p>
+                </div>
+            </div>
+             <div class="text-center py-3 border-top border-secondary">
+                        © 2026 Nexus Aquarium. All Rights Reserved.
+                    </div>
+
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- JavaScript For Menu Toggle & Category Filtering -->
+    <script>
+        // Responsive Menu Toggle Logic
+        const menuBtn = document.getElementById('mobile-menu-trigger');
+        const navLinks = document.getElementById('nav-links-wrapper');
+        const menuIcon = document.getElementById('menu-icon');
+
+        menuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('open');
+            if(navLinks.classList.contains('open')) {
+                menuIcon.classList.remove('bi-list');
+                menuIcon.classList.add('bi-x-lg');
+            } else {
+                menuIcon.classList.remove('bi-x-lg');
+                menuIcon.classList.add('bi-list');
+            }
+        });
+
+        // Close mobile drawer on outside click
+        document.addEventListener('click', (e) => {
+            if(!menuBtn.contains(e.target) && !navLinks.contains(e.target)) {
+                navLinks.classList.remove('open');
+                menuIcon.classList.remove('bi-x-lg');
+                menuIcon.classList.add('bi-list');
+            }
+        });
+
+        // Dashboard Card Category Filtering
+        const filterControls = document.getElementById('filter-controls');
+        const sections = document.querySelectorAll('.content-section');
+
+        filterControls.addEventListener('click', (e) => {
+            const clickedBtn = e.target.closest('.filter-btn');
+            if (!clickedBtn || clickedBtn.classList.contains('active')) return;
+
+            filterControls.querySelector('.filter-btn.active').classList.remove('active');
+            clickedBtn.classList.add('active');
+
+            const filterValue = clickedBtn.getAttribute('data-filter');
+
+            sections.forEach(section => {
+                section.classList.add('fade-out');
+                
+                setTimeout(() => {
+                    if (filterValue === 'all') {
+                        section.classList.remove('hidden');
+                    } else if (section.id === filterValue) {
+                        section.classList.remove('hidden');
+                    } else {
+                        section.classList.add('hidden');
+                    }
+                    
+                    setTimeout(() => {
+                        section.classList.remove('fade-out');
+                        
+                        const cards = section.querySelectorAll('.card-animate');
+                        cards.forEach((card, idx) => {
+                            card.style.animation = 'none';
+                            card.offsetHeight; 
+                            card.style.animation = `fadeInUp 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards`;
+                            card.style.animationDelay = `${(idx + 1) * 100}ms`;
+                        });
+                    }, 50);
+
+                }, 400); 
+            });
+        });
+    </script>
+</body>
+</html>

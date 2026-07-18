@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>-Gallery</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+body{animation:fadeIn 1s;background:#f8fbff}
+.navbar-brand{animation:floatLogo 3s infinite}
+.nav-link,.btn,.card,.form-control,.form-select{transition:.35s}
+.nav-link:hover{transform:translateY(-3px);color:#00d4ff!important}
+.card:hover{transform:translateY(-10px);box-shadow:0 18px 35px rgba(0,0,0,.2)!important}
+.btn:hover{transform:scale(1.05)}
+.form-control:focus,.form-select:focus{transform:scale(1.02)}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes floatLogo{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+
+        html,body{
+    margin:0;
+    padding:0;
+    min-height:100%;}
+        body{
+     min-height:100vh;
+      display:flex;
+          flex-direction:column;
+margin:0;
+background:linear-gradient(180deg,#010b1d,#04152d,#06264d,#0a3d62);
+background-attachment:fixed;
+color:#fff;
+animation:fadeIn 1s;
+overflow-x:hidden;
+}
+        .text-cyan {
+            color: #06b6d4; /* Aqua Blue Accent */
+        }
+        
+        /* Filter Navigation Buttons */
+        .gallery-filter-btn {
+            background-color: transparent;
+            color: #94a3b8;
+            border: 1px solid rgba(71, 85, 105, 0.4);
+            padding: 8px 22px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .gallery-filter-btn:hover, .gallery-filter-btn.active {
+            background-color: #06b6d4;
+            color: #020b14;
+            border-color: #06b6d4;
+            box-shadow: 0 0 15px rgba(6, 182, 212, 0.4);
+        }
+
+        /* Gallery Grid Hover Effects */
+        .gallery-card {
+            position: relative;
+            overflow: hidden;
+            border-radius: 12px;
+            cursor: pointer;
+            border: 1px solid rgba(71, 85, 105, 0.1);
+            background-color: #041526;
+            transition: all 0.4s ease;
+        }
+        .gallery-card:hover {
+            transform: translateY(-5px);
+            border-color: #06b6d4;
+            box-shadow: 0 10px 20px rgba(6, 182, 212, 0.15);
+        }
+        .gallery-card img {
+            transition: transform 0.5s ease;
+            width: 100%;
+            height: 240px;
+            
+        }
+        .gallery-card:hover img {
+            transform: scale(1.05);
+        }
+
+        /* Smooth Card Fade-in Animation */
+        @keyframes revealCard {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        .gallery-item {
+            animation: revealCard 0.4s ease forwards;
+        }
+
+        /* Lightbox Custom Styling */
+        #lightboxModal .modal-content {
+            background-color: #041526;
+            border: 1px solid rgba(6, 182, 212, 0.2);
+        }
+        #lightboxModal .btn-close {
+            filter: invert(1);
+        }
+        .footer-section{
+    margin-top:auto;
+    padding-bottom:0;
+    margin-bottom:0;
+    background:linear-gradient(90deg,#060728,#06083a,#031f35);
+    position:relative;
+    overflow:hidden;
+    animation:footerFade 1.5s ease;
+}
+footer::before{
+content:"";
+position:absolute;
+top:-100px;
+left:-100px;
+width:250px;
+height:250px;
+background:#00d4ff;
+opacity:.12;
+border-radius:50%;
+filter:blur(100px);
+animation:footerGlow 8s infinite alternate;
+}
+
+footer::after{
+content:"";
+position:absolute;
+bottom:-100px;
+right:-100px;
+width:250px;
+height:250px;
+background:#008cff;
+opacity:.12;
+border-radius:50%;
+filter:blur(100px);
+animation:footerGlow2 8s infinite alternate;
+}
+footer .bi{
+transition:.4s;
+}
+
+footer .d-flex a:hover{
+transform:translateY(-8px) scale(1.25);
+color:#00d4ff !important;
+text-shadow:0 0 15px #00d4ff;
+}
+footer ul li a{
+transition:.3s;
+}
+
+footer ul li a:hover{
+padding-left:10px;
+color:#00d4ff !important;
+}
+footer h2,
+footer h5{
+transition:.4s;
+}
+
+footer h2:hover,
+footer h5:hover{
+color:#7ee8ff;
+letter-spacing:2px;
+}
+
+footer p i{
+transition:.4s;
+}
+
+footer p:hover i{
+transform:rotate(15deg) scale(1.3);
+color:#00d4ff;
+}
+@keyframes footerFade{
+
+from{
+opacity:0;
+transform:translateY(60px);
+}
+
+to{
+opacity:1;
+transform:translateY(0);
+}
+
+}
+
+@keyframes footerGlow{
+
+0%{
+transform:translate(0,0);
+}
+
+100%{
+transform:translate(80px,40px);
+}
+
+}
+
+@keyframes footerGlow2{
+
+0%{
+transform:translate(0,0);
+}
+
+100%{
+transform:translate(-80px,-40px);
+}
+
+}
+.booking-btn{
+background:linear-gradient(45deg,#00c6ff,#0072ff);
+color:#fff;
+font-weight:bold;
+padding:10px 28px;
+border-radius:50px;
+text-decoration:none;
+border:none;
+transition:.4s;
+box-shadow:0 0 px rgba(0,198,255,.5);
+animation:pulse 2s infinite;
+}
+
+.booking-btn:hover{
+color:#fff;
+transform:translateY(-4px) scale(1.05);
+box-shadow:0 0 10px #00d4ff;
+}
+
+@keyframes pulse{
+
+0%{
+transform:scale(1);
+}
+
+50%{
+transform:scale(1.05);
+}
+
+100%{
+transform:scale(1);
+}
+
+}
+main{
+    flex:1;
+}
+    </style>
+</head>
+<body>
+<div id="carouselExampleIndicators" class="carousel slide carousel-fade" data-bs-ride="carousel">
+
+  <!-- Indicators --><nav class="navbar navbar-expand-lg navbar-dark sticky-top shadow-sm py-3"
+     style="background:linear-gradient(90deg,#060728,#06083a,rgb(3, 31, 53));">
+
+   <div class="container-fluid px-5">
+
+        <!-- Logo -->
+        <a class="navbar-brand fw-bold fs-2"
+           href="#"
+           style="font-family:Georgia, 'Times New Roman', Times, serif;">
+            🐠 NEXUS
+            <span class="text-info">AQUARIUM</span>
+        </a>
+
+        <!-- Mobile Toggle -->
+        <button class="navbar-toggler"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#navbarNav">
+
+            <span class="navbar-toggler-icon"></span>
+
+        </button>
+
+        <!-- Menu -->
+        <div class="collapse navbar-collapse" id="navbarNav">
+
+            <ul class="navbar-nav mx-auto">
+
+                <li class="nav-item">
+                    <a class="nav-link active px-3" href="index.html">Home</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link px-3" href="index.html">About</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link px-3" href="marine.animals..html">Marine Animals</a>
+                </li>
+             
+
+                <li class="nav-item">
+                    <a class="nav-link px-3" href="species info.html">Species Info</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link px-3" href="events.html">Events</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link px-3" href="gallery.html">Gallery</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link px-3" href="timing.html">Timings</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link px-3" href="contact.html">Contact</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link px-3" href="feedback.html">feedback</a>
+                </li>
+            
+                
+
+
+            </ul>
+
+            <!-- Button -->
+           <a href="booking(1).html" class="btn booking-btn">
+    <i class="bi bi-calendar-event-fill"></i> Book Event
+</a>
+
+        </div>
+
+    </div>
+
+</nav>
+
+    
+<main class="flex-grow-1">
+<div class="py-5">
+
+    <div class="container my-4">
+        <header class="mb-5 text-center text-md-start">
+            <div class="d-flex align-items-center justify-content-center justify-content-md-start gap-2 text-cyan text-uppercase fw-bold small tracking-widest mb-2">
+                <span style="width: 24px; height: 1px; background-color: #06b6d4; display: inline-block;"></span> 
+                Nexus Media Center
+            </div>
+            <h1 class="text-white fw-bold display-5 mb-3">Aquarium Images Gallery</h1>
+            <p class="text-secondary small" style="max-width: 600px; line-height: 1.6;">
+                Explore the visually stunning environments, rich aquatic species information displays, and dedicated school tour snapshots from inside Nexus Aquarium.
+            </p>
+        </header>
+
+        <div class="d-flex flex-wrap justify-content-center justify-content-md-start gap-2 mb-5" id="gallery-filters-nav">
+            <button class="gallery-filter-btn active" data-gallery-filter="all">All Media</button>
+            <button class="gallery-filter-btn" data-gallery-filter="aquarium">Aquarium Images</button>
+            <button class="gallery-filter-btn" data-gallery-filter="animals">Marine Animal Images</button>
+            <button class="gallery-filter-btn" data-gallery-filter="interior">Aquarium Interior Views</button>
+            <button class="gallery-filter-btn" data-gallery-filter="children">Children's Event Images</button>
+        </div>
+
+        <div class="row g-4" id="gallery-grid-row">
+
+            <div class="col-12 col-md-6 col-lg-4 gallery-item" data-category="aquarium">
+                <div class="gallery-card">
+                    <img src="https://www.petzlifeworld.in/cdn/shop/files/71G0kOXVA1L._SL1500.jpg?v=1769190156&width=1946" class="img-fluid" alt="Main structure display architecture layout of Nexus Aquarium main tank">
+                    <div class="p-3">
+                        <span class="text-cyan small font-monospace text-uppercase">Aquarium Display</span>
+                        <h4 class="h6 text-white fw-bold mt-1 mb-0">The Main Dome Exhibit</h4>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-6 col-lg-4 gallery-item" data-category="animals">
+                <div class="gallery-card">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRLhN8O_sutltyQlHi4p04vbf8xqT6J9j83oM86lrR-Erx58r_vOw4a4VU&s=10" class="img-fluid" alt="Majestic Blue Manta Ray swimming smoothly in crystal clean deep water">
+                    <div class="p-3">
+                        <span class="text-cyan small font-monospace text-uppercase">Marine Animal</span>
+                        <h4 class="h6 text-white fw-bold mt-1 mb-0">Majestic Blue Manta Ray</h4>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-6 col-lg-4 gallery-item" data-category="interior">
+                <div class="gallery-card">
+                    <img src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=600&q=80" class="img-fluid" alt="Underwater crystal glass walk tunnel interior view for visitors and tourists">
+                    <div class="p-3">
+                        <span class="text-cyan small font-monospace text-uppercase">Interior View</span>
+                        <h4 class="h6 text-white fw-bold mt-1 mb-0">Oceanic Glass Walk Tunnel</h4>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-6 col-lg-4 gallery-item" data-category="children">
+                <div class="gallery-card">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSBasACZCZqWiO59r9pWqxmNnHNBxBOhtWjgzL4GxFGRkuPzTozH6m2yirm&s=10" class="img-fluid" alt="Primary students group looking excited near large acrylic aquarium screen during school tour">
+                    <div class="p-3">
+                        <span class="text-cyan small font-monospace text-uppercase">Children Event</span>
+                        <h4 class="h6 text-white fw-bold mt-1 mb-0">Junior Explorers School Tour</h4>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-6 col-lg-4 gallery-item" data-category="animals">
+                <div class="gallery-card">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTQeZXrzau85eBRhphty5w2qJOwxhkI9QNF7xjpTkY-bnHqtfsHWb9Yv3pv&s=10" class="img-fluid" alt="Bioluminescent neon jellyfish swimming around dark deep reef tank environment">
+                    <div class="p-3">
+                        <span class="text-cyan small font-monospace text-uppercase">Marine Animal</span>
+                        <h4 class="h6 text-white fw-bold mt-1 mb-0">Fluorescent Jellyfish Exhibit</h4>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-6 col-lg-4 gallery-item" data-category="children">
+                <div class="gallery-card">
+                    <img src="https://res.cloudinary.com/dtljonz0f/image/upload/c_auto,ar_4:3,w_3840,g_auto/f_auto/q_auto/v1/gc-v1/sydney/aquarium_family_ss_non-editorial_rghk8f?_a=BAVAZGDY0" class="img-fluid" alt="Young kids touching safe invertebrates gently under supervisor direction inside lagoon pool area">
+                    <div class="p-3">
+                        <span class="text-cyan small font-monospace text-uppercase">Children Event</span>
+                        <h4 class="h6 text-white fw-bold mt-1 mb-0">Interactive Touch Pool Session</h4>
+                    </div>
+                </div>
+            </div>
+
+        </div> </div>
+
+    <div class="modal fade" id="lightboxModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content">
+                <div class="modal-header border-0 pb-0">
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body text-center pt-0">
+                    <img src="" id="lightbox-popup-img" class="img-fluid rounded mb-3" style="max-height: 70vh; object-fit: contain;" alt="Preview Window">
+                    <h3 id="lightbox-popup-title" class="h5 text-white fw-bold mb-1"></h3>
+                    <p id="lightbox-popup-badge" class="text-cyan font-monospace small text-uppercase mb-0"></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const filtersNav = document.getElementById('gallery-filters-nav');
+        const mediaCards = document.querySelectorAll('.gallery-item');
+        
+        // Lightbox Selectors initialization
+        const lightboxModalEl = document.getElementById('lightboxModal');
+        const lightboxImg = document.getElementById('lightbox-popup-img');
+        const lightboxTitle = document.getElementById('lightbox-popup-title');
+        const lightboxBadge = document.getElementById('lightbox-popup-badge');
+        
+        let bootstrapModalInstance;
+        
+        window.addEventListener('DOMContentLoaded', () => {
+            bootstrapModalInstance = new bootstrap.Modal(lightboxModalEl);
+        });
+
+        // 1. Dynamic Filtering Logic
+        filtersNav.addEventListener('click', (e) => {
+            const selectedBtn = e.target.closest('.gallery-filter-btn');
+            if (!selectedBtn || selectedBtn.classList.contains('active')) return;
+
+            // Shift active state
+            filtersNav.querySelector('.gallery-filter-btn.active').classList.remove('active');
+            selectedBtn.classList.add('active');
+
+            const selectedFilter = selectedBtn.getAttribute('data-gallery-filter');
+
+            mediaCards.forEach(card => {
+                const cardCategory = card.getAttribute('data-category');
+                
+                if (selectedFilter === 'all' || cardCategory === selectedFilter) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        });
+
+        // 2. Lightbox Activation Binding Logic
+        mediaCards.forEach(item => {
+            item.addEventListener('click', () => {
+                const imgSource = item.querySelector('img').src;
+                const imgAltText = item.querySelector('img').alt;
+                const headingText = item.querySelector('h4').innerText;
+                const badgeText = item.querySelector('span').innerText;
+
+                // Push elements data variables inside popup elements structure fields
+                lightboxImg.src = imgSource;
+                lightboxImg.alt = imgAltText;
+                lightboxTitle.innerText = headingText;
+                lightboxBadge.innerText = badgeText;
+
+                // Launch Bootstrap modal programmatically
+                bootstrapModalInstance.show();
+            });
+        });
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</div>
+<footer class="footer-section text-white pt-5 pb-3">
+   <div class="container-fluid px-5">
+
+        <div class="row gy-4">
+
+            <!-- Logo -->
+            <div class="col-lg-4">
+                <h2 class="fw-bold">
+                    NEXUS <span class="text-info">AQUARIUM</span>
+                </h2>
+
+                <p class="mt-3">
+                    NexusAquarium home for marine life, learning,
+                    and conservation since 2005.
+                </p>
+
+                  <div class="social-icons">
+  <a href="https://www.facebook.com" target="_blank"><i class="fab fa-facebook"></i></a>
+  <a href="https://www.instagram.com" target="_blank"><i class="fab fa-instagram"></i></a>
+  <a href="https://www.youtube.com" target="_blank"><i class="fab fa-youtube"></i></a>
+</div>        
+ </div>
+
+            <!-- Explore -->
+            <div class="col-lg-2 col-md-6">
+
+                <h5 class="fw-bold mb-3">Explore</h5>
+
+                <ul class="list-unstyled">
+
+                    <li class="mb-2"><a href="marine-animals.html" class="text-white text-decoration-none">Marine Animals</a></li>
+
+                    <li class="mb-2"><a href="species info.html" class="text-white text-decoration-none">Species Info</a></li>
+
+                    <li class="mb-2"><a href="gallery.html" class="text-white text-decoration-none">Gallery</a></li>
+
+                    <li><a href="index.html" class="text-white text-decoration-none">About Us</a></li>
+
+                </ul>
+
+            </div>
+
+            <!-- Visit -->
+            <div class="col-lg-2 col-md-6">
+
+                <h5 class="fw-bold mb-3">Visit</h5>
+
+                <ul class="list-unstyled">
+
+                    <li class="mb-2"><a href="timing.html" class="text-white text-decoration-none">Timings & Location</a></li>
+
+                    <li class="mb-2"><a href="events.html" class="text-white text-decoration-none">Events</a></li>
+
+                    <li class="mb-2"><a href="booking(1).html" class="text-white text-decoration-none">Book an Event</a></li>
+
+                    <li><a href="feedback.html" class="text-white text-decoration-none">Give Feedback</a></li>
+
+                </ul>
+
+            </div>
+
+            <!-- Contact -->
+            <div class="col-lg-4">
+
+                <h5 class="fw-bold mb-3">Contact</h5>
+
+                <p>
+                    <i class="bi bi-geo-alt-fill text-info"></i>
+                   Nishtar Road, Garden East, Millat Nagar, Karachi
+                </p>
+
+                <p>
+                    <i class="bi bi-telephone-fill text-info"></i>
+                    0318-1194980
+                </p>
+
+                <p>
+                    <i class="bi bi-envelope-fill text-info"></i>
+
+                    <a href="mailto:info@nexusaquarium.com"
+                        class="text-white text-decoration-none">
+                        info@nexusaquarium.com
+                    </a>
+
+                </p>
+
+            </div>
+
+        </div>
+
+         <hr class="border-light mt-4 mb-0">
+
+
+        
+
+    </div>
+<div class="text-center py-3 border-top border-secondary">
+    © 2026 Nexus Aquarium. All Rights Reserved.
+</div>
+</footer>
+</div> <!-- carouselExampleIndicators -->
+</main>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body></html>

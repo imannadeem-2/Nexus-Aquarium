@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title> Species Information</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+<style>
+body{
+background:linear-gradient(180deg,#020b1f,#04152d,#06264d,#0a3d62);
+background-attachment:fixed;
+color:#fff;
+animation:fadeIn 1s;
+}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.navbar-brand{animation:floatLogo 3s infinite}
+@keyframes floatLogo{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.nav-link,.btn{transition:.3s}
+.nav-link:hover{color:#00d4ff!important;transform:translateY(-3px)}
+.btn:hover{transform:scale(1.05)}
+h2{color:#7ee8ff}
+.table-responsive{
+background:rgba(255,255,255,.08);
+backdrop-filter:blur(15px);
+padding:20px;
+border-radius:20px;
+box-shadow:0 15px 35px rgba(0,0,0,.4);
+animation:slideUp 1s;
+}
+.table{margin-bottom:0}
+.table thead th{
+background:linear-gradient(90deg,#009dff,#005eff)!important;
+color:#fff;
+border:none;
+}
+.table tbody td{
+background:rgba(255,255,255,.05);
+color:#fff;
+}
+.table tbody tr{transition:.4s}
+.table tbody tr:hover{
+background:#0d6efd;
+transform:scale(1);
+}
+.footer-section{
+    margin-top:auto;
+    padding-bottom:0;
+    margin-bottom:0;
+    background:linear-gradient(90deg,#060728,#06083a,#031f35);
+    position:relative;
+    overflow:hidden;
+    animation:footerFade 1.5s ease;
+}
+footer::before{
+content:"";
+position:absolute;
+top:-100px;
+left:-100px;
+width:250px;
+height:250px;
+background:#00d4ff;
+opacity:.12;
+border-radius:50%;
+filter:blur(100px);
+animation:footerGlow 8s infinite alternate;
+}
+
+footer::after{
+content:"";
+position:absolute;
+bottom:-100px;
+right:-100px;
+width:250px;
+height:250px;
+background:#008cff;
+opacity:.12;
+border-radius:50%;
+filter:blur(100px);
+animation:footerGlow2 8s infinite alternate;
+}
+footer .bi{
+transition:.4s;
+}
+
+footer .d-flex a:hover{
+transform:translateY(-8px) scale(1.25);
+color:#00d4ff !important;
+text-shadow:0 0 15px #00d4ff;
+}
+footer ul li a{
+transition:.3s;
+}
+
+footer ul li a:hover{
+padding-left:10px;
+color:#00d4ff !important;
+}
+footer h2,
+footer h5{
+transition:.4s;
+}
+
+footer h2:hover,
+footer h5:hover{
+color:#7ee8ff;
+letter-spacing:2px;
+}
+
+footer p i{
+transition:.4s;
+}
+
+footer p:hover i{
+transform:rotate(15deg) scale(1.3);
+color:#00d4ff;
+}
+@keyframes footerFade{
+
+from{
+opacity:0;
+transform:translateY(60px);
+}
+
+to{
+opacity:1;
+transform:translateY(0);
+}
+
+}
+
+@keyframes footerGlow{
+
+0%{
+transform:translate(0,0);
+}
+
+100%{
+transform:translate(80px,40px);
+}
+
+}
+
+@keyframes footerGlow2{
+
+0%{
+transform:translate(0,0);
+}
+
+100%{
+transform:translate(-80px,-40px);
+}
+
+}
+@keyframes slideUp{
+from{opacity:0;transform:translateY(50px)}
+to{opacity:1;transform:translateY(0)}
+}
+.booking-btn{
+background:linear-gradient(45deg,#00c6ff,#0072ff);
+color:#fff;
+font-weight:bold;
+padding:10px 28px;
+border-radius:50px;
+text-decoration:none;
+border:none;
+transition:.4s;
+box-shadow:0 0 px rgba(0,198,255,.5);
+animation:pulse 2s infinite;
+}
+
+.booking-btn:hover{
+color:#fff;
+transform:translateY(-4px) scale(1.05);
+box-shadow:0 0 10px #00d4ff;
+}
+
+@keyframes pulse{
+
+0%{
+transform:scale(1);
+}
+
+50%{
+transform:scale(1.05);
+}
+
+100%{
+transform:scale(1);
+}
+
+}
+main{
+    flex:1;
+}
+</style>
+</head>
+<body>
+
+<div id="carouselExampleIndicators" class="carousel slide carousel-fade" data-bs-ride="carousel">
+
+  <!-- Indicators --><nav class="navbar navbar-expand-lg navbar-dark sticky-top shadow-sm py-3"
+     style="background:linear-gradient(90deg,#060728,#06083a,rgb(3, 31, 53));">
+
+   <div class="container-fluid px-5">
+
+        <!-- Logo -->
+        <a class="navbar-brand fw-bold fs-2"
+           href="#"
+           style="font-family:Georgia, 'Times New Roman', Times, serif;">
+            🐠 NEXUS
+            <span class="text-info">AQUARIUM</span>
+        </a>
+
+        <!-- Mobile Toggle -->
+        <button class="navbar-toggler"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#navbarNav">
+
+            <span class="navbar-toggler-icon"></span>
+
+        </button>
+
+        <!-- Menu -->
+        <div class="collapse navbar-collapse" id="navbarNav">
+
+            <ul class="navbar-nav mx-auto">
+
+                <li class="nav-item">
+                    <a class="nav-link active px-3" href="index.html">Home</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link px-3" href="index.html">About</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link px-3" href="marine.animals..html">Marine Animals</a>
+                </li>
+                
+
+                <li class="nav-item">
+                    <a class="nav-link px-3" href="species info.html">Species Info</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link px-3" href="events.html">Events</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link px-3" href="gallery.html">Gallery</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link px-3" href="timing.html">Timings</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link px-3" href="contact.html">Contact</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link px-3" href="feedback.html">feedback</a>
+                </li>
+
+            </ul>
+
+            <!-- Button -->
+           <a href="booking(1).html" class="btn booking-btn">
+    <i class="bi bi-calendar-event-fill"></i> Book Event
+</a>
+
+        </div>
+
+    </div>
+
+</nav>
+<main class="flex-grow-1">
+<div class="container my-5">
+<h2 class="text-center mb-4">Species Classification Table</h2>
+
+<div class="table-responsive">
+<table class="table table-bordered table-hover text-center align-middle">
+<thead>
+<tr><th>Species</th><th>Classification</th><th>Habitat</th><th>Food Type</th><th>Lifespan</th></tr>
+</thead>
+<tbody>
+<tr><td>Clown Fish</td><td>Fish</td><td>Coral Reefs</td><td>Omnivore</td><td>6–10 Years</td></tr>
+<tr><td>Blue Tang</td><td>Fish</td><td>Tropical Oceans</td><td>Herbivore</td><td>8–20 Years</td></tr>
+<tr><td>Dolphin</td><td>Mammal</td><td>Oceans</td><td>Carnivore</td><td>20–40 Years</td></tr>
+<tr><td>Sea Lion</td><td>Mammal</td><td>Coastal Waters</td><td>Carnivore</td><td>20–30 Years</td></tr>
+<tr><td>Sea Turtle</td><td>Reptile</td><td>Oceans & Beaches</td><td>Omnivore</td><td>50–100 Years</td></tr>
+<tr><td>Crocodile</td><td>Reptile</td><td>Rivers & Wetlands</td><td>Carnivore</td><td>60–70 Years</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+
+<footer class="footer-section text-white pt-5 pb-3">
+   <div class="container-fluid px-5">
+
+        <div class="row gy-4">
+
+            <!-- Logo -->
+            <div class="col-lg-4">
+                <h2 class="fw-bold">
+                    NEXUS <span class="text-info">AQUARIUM</span>
+                </h2>
+
+                <p class="mt-3">
+                    NexusAquarium home for marine life, learning,
+                    and conservation since 2005.
+                </p>
+
+    <div class="social-icons">
+  <a href="https://www.facebook.com" target="_blank"><i class="fab fa-facebook"></i></a>
+  <a href="https://www.instagram.com" target="_blank"><i class="fab fa-instagram"></i></a>
+  <a href="https://www.youtube.com" target="_blank"><i class="fab fa-youtube"></i></a>
+</div>            </div>
+
+            <!-- Explore -->
+            <div class="col-lg-2 col-md-6">
+
+                <h5 class="fw-bold mb-3">Explore</h5>
+
+                <ul class="list-unstyled">
+
+                    <li class="mb-2"><a href="marine-animals.html" class="text-white text-decoration-none">Marine Animals</a></li>
+
+                    <li class="mb-2"><a href="species info.html" class="text-white text-decoration-none">Species Info</a></li>
+
+                    <li class="mb-2"><a href="gallery.html" class="text-white text-decoration-none">Gallery</a></li>
+
+                    <li><a href="index.html" class="text-white text-decoration-none">About Us</a></li>
+
+                </ul>
+
+            </div>
+
+            <!-- Visit -->
+            <div class="col-lg-2 col-md-6">
+
+                <h5 class="fw-bold mb-3">Visit</h5>
+
+                <ul class="list-unstyled">
+
+                    <li class="mb-2"><a href="timing.html" class="text-white text-decoration-none">Timings & Location</a></li>
+
+                    <li class="mb-2"><a href="events.html" class="text-white text-decoration-none">Events</a></li>
+
+                    <li class="mb-2"><a href="booking(1).html" class="text-white text-decoration-none">Book an Event</a></li>
+
+                    <li><a href="feedback.html" class="text-white text-decoration-none">Give Feedback</a></li>
+
+                </ul>
+
+            </div>
+
+            <!-- Contact -->
+            <div class="col-lg-4">
+
+                <h5 class="fw-bold mb-3">Contact</h5>
+
+                <p>
+                    <i class="bi bi-geo-alt-fill text-info"></i>
+                    Nishtar Road, Garden East, Millat Nagar, Karachi
+                </p>
+
+                <p>
+                    <i class="bi bi-telephone-fill text-info"></i>
+                   0318-1194980
+                </p>
+
+                <p>
+                    <i class="bi bi-envelope-fill text-info"></i>
+
+                    <a href="mailto:info@nexusaquarium.com"
+                        class="text-white text-decoration-none">
+                        info@nexusaquarium.com
+                    </a>
+
+                </p>
+
+            </div>
+
+        </div>
+
+        <hr class="border-light mt-4 mb-0">
+
+        
+
+    </div>
+<div class="text-center py-3 border-top border-secondary">
+    © 2026 Nexus Aquarium. All Rights Reserved.
+</div>
+</footer>
+</div> <!-- carouselExampleIndicators -->
+</main>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

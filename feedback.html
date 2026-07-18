@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title> Feedback </title>
+        <script src="https://cdn.tailwindcss.com"></script>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link
+            href="https://fonts.googleapis.com/css2?family=Inter:wght=300;400;500;600&family=Playfair+Display:wght=600;700&display=swap"
+            rel="stylesheet">
+        <link
+            href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+            rel="stylesheet">
+        <link rel="stylesheet"
+            href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+             <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+
+        <style>
+    
+    .body{animation:fadeIn 1s;background:#f8fbff}
+.navbar-brand{animation:floatLogo 3s infinite}
+.nav-link,.btn,.card,.form-control,.form-select{transition:.35s}
+.nav-link:hover{transform:translateY(-3px);color:#00d4ff!important}
+.card:hover{transform:translateY(-10px);box-shadow:0 18px 35px rgba(0,0,0,.2)!important}
+.btn:hover{transform:scale(1.05)}
+.form-control:focus,.form-select:focus{transform:scale(1.02)}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes floatLogo{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+
+        /* Global Reset & Base Styles */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #031221 !important; 
+            color: #cbd5e1;
+            overflow-x: hidden;
+        }
+        .serif-title {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .btn-primary{background:#0d6efd!important;border:none;}
+.btn-primary:hover{background:#3b82f6!important;}
+.booking-btn{
+background:linear-gradient(45deg,#00c6ff,#0072ff);
+color:#fff;
+font-weight:bold;
+padding:10px 28px;
+border-radius:40px;
+text-decoration:none;
+border:none;
+transition:.4s;
+box-shadow:0 0 px rgba(0,198,255,.5);
+animation:pulse 2s infinite;
+height: 45px;
+width: 160px;
+}
+
+.booking-btn:hover{
+color:#fff;
+transform:translateY(-4px) scale(1.05);
+box-shadow:0 0 10px #00d4ff;
+}
+
+
+        /* --- 100% RESPONSIVE SMART NAVBAR STYLES --- */
+        .custom-nav {
+            background: linear-gradient(90deg, #060728, #06083a, #031f35);
+            padding: 22px 0; /*  */
+            position: sticky;
+            top: 0;
+            z-index: 9999;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+            transition: padding 0.3s ease;
+        }
+        .custom-nav-container {
+            max-width: 1240px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+        .custom-logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: #ffffff !important;
+            text-decoration: none;
+            z-index: 10001;
+        }
+        
+        /* Desktop Menu Rules */
+        .custom-menu {
+            display: flex;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            gap: 15px;
+            align-items: center;
+            transition: all 0.3s ease-in-out;
+        }
+        .custom-menu a {
+            color: rgba(255, 255, 255, 0.75) !important;
+            text-decoration: none !important;
+            font-size: 15px;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+        .custom-menu a:hover {
+            color: #00d4ff !important;
+        }
+        .custom-menu a.active {
+            color: #00d4ff !important;
+            font-weight: 700;
+        }
+
+        /* Hamburger Drawer Icon on Mobile */
+        .menu-toggle-btn {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 28px;
+            cursor: pointer;
+            z-index: 10001;
+            display: none;
+        }
+
+        /* Mobile Responsive View Breakpoint (992px) */
+        @media (max-width: 992px) {
+            .custom-nav {
+                padding: 16px 0; 
+            }
+            .menu-toggle-btn {
+                display: block; 
+            }
+            .custom-menu {
+                position: fixed;
+                top: 0;
+                right: -100%; 
+                width: 280px;
+                height: 100vh;
+                background: #06083a;
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 90px 30px 30px 30px;
+                gap: 25px;
+                box-shadow: -5px 0 15px rgba(0,0,0,0.5);
+                overflow-y: auto;
+            }
+            .custom-menu.open {
+                right: 0; 
+            }
+            .custom-menu li {
+                width: 100%;
+            }
+            .custom-menu li a {
+                display: block;
+                font-size: 18px;
+                padding: 5px 0;
+            }
+        }
+
+        /* --- FOOTER STYLES --- */
+        footer {
+            margin-top: 60px;
+            background: linear-gradient(90deg, #060728, #06083a, #031f35);
+            color: white;
+        }
+        footer a {
+            text-decoration: none !important;
+            color: rgba(255, 255, 255, 0.6) !important;
+            transition: 0.2s;
+        }
+        footer a:hover {
+            color: #00d4ff !important;
+        }
+
+        /* --- FEEDBACK FORM SPECIFIC STYLES --- */
+        .filter-btn.active {
+            background-color: #06b6d4;
+            color: #0f172a;
+            border-color: #06b6d4;
+        }
+        .form-input {
+            background-color: #041526;
+            border: 1px solid #1e293b;
+            color: #f8fafc;
+        }
+        .form-input:focus {
+            outline: none;
+            border-color: #06b6d4;
+            box-shadow: 0 0 0 2px rgba(6, 182, 212, 0.2);
+        }
+        .form-input.invalid {
+            border-color: #ef4444;
+        }
+        .form-input.valid {
+            border-color: #22c55e;
+        }
+        .star-rating svg {
+            transition: transform 0.1s ease, color 0.1s ease;
+        }
+        .star-rating svg:hover {
+            transform: scale(1.1);
+        }
+
+        .btn-primary:hover{
+            background:#00b4d8;
+            border:none;
+        }
+        .btn-primary{
+            background-color: #0096c7;
+        }
+</style>
+    </head>
+    <body>
+
+        <!-- ================= RESPONSIVE SMART NAVBAR ================= -->
+        <nav class="custom-nav">
+            <div class="custom-nav-container">
+                <!-- Logo -->
+                <a class="custom-logo" href="#"
+                    style="font-family:Georgia, 'Times New Roman', Times, serif;">
+                    🐠 NEXUS <span class="text-info">AQUARIUM</span>
+                </a>
+
+                <!-- Hamburger Toggle Icon -->
+                <button class="menu-toggle-btn" id="mobile-menu-trigger">
+                    <i class="bi bi-list" id="menu-icon"></i>
+                </button>
+
+                <!-- Menu Links & Action Button -->
+                <ul class="custom-menu" id="nav-links-wrapper">
+                   <li class="nav-item">
+                    <a class="nav-link active px-3" href="index.html">Home</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link px-3" href="index.html">About</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link px-3" href="marine.animals..html">Marine Animals</a>
+                </li>
+                
+
+                <li class="nav-item">
+                    <a class="nav-link px-3" href="species info.html">Species Info</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link px-3" href="events.html">Events</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link px-3" href="gallery.html">Gallery</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link px-3" href="timing.html">Timings</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link px-3" href="contact.html">Contact</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link px-3" href="feedback.html">feedback</a>
+                </li>
+                                 
+
+
+                    <!-- Premium Glowing Book Event Button -->
+                    <li>
+                       
+                            <!-- Button -->
+           <a href="booking(1).html" class="btn booking-btn">
+    <i class="bi bi-calendar-event-fill"></i> Book Event
+</a>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+
+        <!-- Main Content Wrapper -->
+        <div class="text-slate-300 min-h-screen py-16 px-6 md:px-16 lg:px-24">
+            <div class="max-w-7xl mx-auto">
+                <header class="mb-12">
+                    <div
+                        class="flex items-center gap-2 text-cyan-400 text-xs font-semibold tracking-widest uppercase mb-4">
+                        <span class="w-4 h-[1px] bg-cyan-400"></span> Marine
+                        Animals
+                    </div>
+                    <h1
+                        class="serif-title text-4xl md:text-5xl text-white font-bold leading-tight max-w-xl mb-4">
+                        Feedback
+                    </h1>
+                    <p
+                        class="text-slate-400 text-sm md:text-base max-w-2xl leading-relaxed">
+                        Thank you for your visit! Help us improve our digital
+                        marine observatory by sharing your thoughts.
+                    </p>
+                </header>
+
+                <div class="flex flex-wrap gap-3 mb-10" id="filter-controls">
+                    <a href="index.html"
+                        class="border border-slate-700 text-slate-300 px-5 py-2 rounded-full text-xs font-medium transition hover:bg-slate-800 flex items-center gap-2">
+                        <svg class="w-3 h-3" fill="none" stroke="currentColor"
+                            viewBox="0 0 24 24"
+                            xmlns="http://www.w3.org/2000/svg"><path
+                                stroke-linecap="round" stroke-linejoin="round"
+                                stroke-width="2"
+                                d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+                        Back to Species Main
+                    </a>
+                    <button
+                        class="filter-btn active border border-slate-700 text-slate-300 px-5 py-2 rounded-full text-xs font-medium transition hover:bg-slate-800"
+                        data-filter="feedback">
+                        Share Experience
+                    </button>
+                   
+                </div>
+
+                <div id="content-container">
+                    <section id="feedback-form-section"
+                        class="content-section mb-14">
+                        <div
+                            class="grid grid-cols-1 md:grid-cols-2 gap-0 border border-slate-800/60 rounded-xl overflow-hidden shadow-xl bg-[#051a2e]">
+
+                            <div class="relative min-h-[300px] md:min-h-full">
+                                <img
+                                    src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=800&q=80"
+                                    class="absolute inset-0 w-full h-full object-cover mix-blend-luminosity opacity-70"
+                                    alt="Deep Sea Corals">
+
+                                <div
+                                    class="absolute inset-0 bg-gradient-to-t from-[#031221] via-[#051a2e]/50 to-transparent p-10 flex flex-col justify-end">
+                                   
+                                    <h2
+                                        class="serif-title text-3xl text-white font-bold mb-3 leading-tight max-w-sm">
+                                        Your Thoughts, Kept.
+                                    </h2>
+                                    <p
+                                        class="text-slate-400 text-sm leading-relaxed max-w-sm">
+                                        Help us document our marine residents
+                                        more effectively. Your experience
+                                        directly impacts how we showcase their
+                                        habitats.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div
+                                class="p-10 md:p-16 flex flex-col justify-center">
+                                <header class="mb-6">
+                                    <h1
+                                        class="text-2xl text-white font-bold tracking-tight mb-1">Tell
+                                        Us What You Think</h1>
+                                    <p class="text-slate-400 text-xs">Let us
+                                        know about your species interaction.</p>
+                                </header>
+
+                                <div id="success-alert"
+                                    class="hidden mb-6 bg-cyan-950/40 border border-cyan-800/50 text-cyan-400 p-4 rounded-xl text-xs flex items-center gap-3">
+                                    <svg class="w-5 h-5 flex-shrink-0"
+                                        fill="none" stroke="currentColor"
+                                        viewBox="0 0 24 24"
+                                        xmlns="http://www.w3.org/2000/svg"><path
+                                            stroke-linecap="round"
+                                            stroke-linejoin="round"
+                                            stroke-width="2"
+                                            d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                                    <span>Thank you for your entry! Your
+                                        feedback has been safely recorded in our
+                                        marine log. View community reviews by
+                                        clicking 'Community thoughts'.</span>
+                                </div>
+
+                                <form id="feedback-form" class="space-y-5">
+
+                                    <div>
+                                        <label for="name"
+                                            class="block text-xs font-medium text-slate-400 mb-2">Your
+                                            Name</label>
+                                        <input type="text" id="name" required
+                                            class="form-input w-full px-4 py-2.5 rounded-xl text-sm"
+                                            placeholder>
+                                        <span
+                                            class="error-msg text-red-500 text-[11px] mt-1 hidden"
+                                            id="name-error">Please enter a valid
+                                            name (alphabets only).</span>
+                                    </div>
+
+                                    <div>
+                                        <label for="email"
+                                            class="block text-xs font-medium text-slate-400 mb-2">Email
+                                            Address</label>
+                                        <input type="email" id="email" required
+                                            class="form-input w-full px-4 py-2.5 rounded-xl text-sm"
+                                            placeholder>
+                                        <span
+                                            class="error-msg text-red-500 text-[11px] mt-1 hidden"
+                                            id="email-error">Please enter a
+                                            valid email address.</span>
+                                    </div>
+
+                                    <div>
+                                        <label
+                                            class="block text-xs font-medium text-slate-400 mb-2">Overall
+                                            Experience</label>
+                                        <div
+                                            class="flex items-center gap-1.5 star-rating"
+                                            id="star-container">
+                                            <button type="button"
+                                                data-rating="1"
+                                                class="text-slate-600 focus:outline-none">
+                                                <svg
+                                                    class="w-6 h-6 fill-current"
+                                                    viewBox="0 0 24 24"><path
+                                                        d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" /></svg>
+                                            </button>
+                                            <button type="button"
+                                                data-rating="2"
+                                                class="text-slate-600 focus:outline-none">
+                                                <svg
+                                                    class="w-6 h-6 fill-current"
+                                                    viewBox="0 0 24 24"><path
+                                                        d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" /></svg>
+                                            </button>
+                                            <button type="button"
+                                                data-rating="3"
+                                                class="text-slate-600 focus:outline-none">
+                                                <svg
+                                                    class="w-6 h-6 fill-current"
+                                                    viewBox="0 0 24 24"><path
+                                                        d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" /></svg>
+                                            </button>
+                                            <button type="button"
+                                                data-rating="4"
+                                                class="text-slate-600 focus:outline-none">
+                                                <svg
+                                                    class="w-6 h-6 fill-current"
+                                                    viewBox="0 0 24 24"><path
+                                                        d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" /></svg>
+                                            </button>
+                                            <button type="button"
+                                                data-rating="5"
+                                                class="text-slate-600 focus:outline-none">
+                                                <svg
+                                                    class="w-6 h-6 fill-current"
+                                                    viewBox="0 0 24 24"><path
+                                                        d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" /></svg>
+                                            </button>
+                                        </div>
+                                        <span
+                                            class="error-msg text-red-500 text-[11px] mt-1 hidden"
+                                            id="rating-error">Please select a
+                                            star rating.</span>
+                                    </div>
+
+                                    <div>
+                                        <label for="message"
+                                            class="block text-xs font-medium text-slate-400 mb-2">Feedback
+                                            / Notes</label>
+                                        <textarea id="message" rows="4" required
+                                            class="form-input w-full px-4 py-2.5 rounded-xl text-sm resize-none"
+                                            placeholder="Share your experience..."></textarea>
+                                        <span
+                                            class="error-msg text-red-500 text-[11px] mt-1 hidden"
+                                            id="message-error">Your message must
+                                            be at least 10 characters
+                                            long.</span>
+                                    </div>
+
+                                    <button type="submit" id="submit-btn"
+                                        class="w-full bg-cyan-500 hover:bg-cyan-400 text-slate-900 font-semibold py-3 px-4 rounded-xl text-xs tracking-wider uppercase transition active:scale-[0.99] border-2 border-cyan-400/50 shadow-lg shadow-cyan-900/40 disabled:bg-slate-700 disabled:border-slate-800">
+                                        Submit Review
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= FOOTER ================= -->
+        <footer class="pt-5 pb-3">
+            <div class="container">
+                <div class="row gy-4">
+                    <div class="col-lg-4">
+                        <h3 class="fw-bold">NEXUS <span
+                                class="text-info">AQUARIUM</span></h3>
+                        <p class="text-white-50">Washington City's home for
+                            marine life, learning, and conservation since
+                            2005.</p>
+                       <div class="social-icons">
+  <a href="https://www.facebook.com" target="_blank"><i class="fab fa-facebook"></i></a>
+  <a href="https://www.instagram.com" target="_blank"><i class="fab fa-instagram"></i></a>
+  <a href="https://www.youtube.com" target="_blank"><i class="fab fa-youtube"></i></a>
+</div>
+                      </div>
+                    <div class="col-lg-4">
+                        <h5 class="fw-bold mb-3">Explore</h5>
+                        <div class="row">
+                            <div class="col-6">
+                                <ul class="list-unstyled">
+                                    <li class="mb-2"><a
+                                            href="index.html">Home</a></li>
+                                    <li class="mb-2"><a
+                                            href="index.html">About</a></li>
+                                    <li class="mb-2"><a
+                                            href="marine.animals.html">Marine
+                                            Animals</a></li>
+                                    <li class="mb-2"><a
+                                            href="species info.html">Species
+                                            Info</a></li>
+                                </ul>
+                            </div>
+                            <div class="col-6">
+                                 <h5 class="fw-bold mb-3">Visit</h5>
+                                <ul class="list-unstyled">
+                                    <li class="mb-2"><a
+                                            href="events.html">Events</a></li>
+                                    <li class="mb-2"><a
+                                            href="gallery.html">Gallery</a></li>
+                                    <li class="mb-2"><a
+                                            href="timing.html">Timings</a></li>
+                                    <li class="mb-2"><a
+                                            href="contact.html">Contact</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4">
+                        <h5 class="fw-bold mb-3">Contact</h5>
+                        <p class="mb-2 text-white-50"><a href="c"></a><i
+                                class="bi bi-geo-alt-fill text-info mr-2"></i>
+                           a 14 Harbor View Road</p>
+                        <p class="mb-2 text-white-50"><i
+                                class="bi bi-telephone-fill text-info mr-2"></i>
+                            +1 (202) 555-0143</p>
+                        <p class="mb-2 text-white-50"><i
+                                class="bi bi-envelope-fill text-info mr-2"></i>
+                            info@nexusaquarium.com</p>
+                    </div>
+                </div>
+                 <div class="text-center py-3 border-top border-secondary">
+                        © 2026 Nexus Aquarium. All Rights Reserved.
+                    </div>
+
+            </div>
+        </footer>
+
+        <!-- Bootstrap JS Bundle -->
+        <script
+            src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+        <!-- JavaScript For Menu Toggle -->
+        <script>
+        // Responsive Menu Toggle Logic
+        const menuBtn = document.getElementById('mobile-menu-trigger');
+        const navLinks = document.getElementById('nav-links-wrapper');
+        const menuIcon = document.getElementById('menu-icon');
+
+        menuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('open');
+            if(navLinks.classList.contains('open')) {
+                menuIcon.classList.remove('bi-list');
+                menuIcon.classList.add('bi-x-lg');
+            } else {
+                menuIcon.classList.remove('bi-x-lg');
+                menuIcon.classList.add('bi-list');
+            }
+        });
+
+        // Close mobile drawer on outside click
+        document.addEventListener('click', (e) => {
+            if(!menuBtn.contains(e.target) && !navLinks.contains(e.target)) {
+                navLinks.classList.remove('open');
+                menuIcon.classList.remove('bi-x-lg');
+                menuIcon.classList.add('bi-list');
+            }
+        });
+    </script>
+
+        <!-- Feedback Form Logic -->
+        <script>
+        const starContainer = document.getElementById('star-container');
+        const stars = starContainer.querySelectorAll('button');
+        let currentRating = 0;
+
+        // --- STAR INTERACTION ---
+        stars.forEach((star, index) => {
+            star.addEventListener('click', () => {
+                currentRating = index + 1;
+                updateStars(currentRating);
+                checkFormValidity();
+            });
+            star.addEventListener('mouseenter', () => updateStars(index + 1));
+            star.addEventListener('mouseleave', () => updateStars(currentRating));
+        });
+
+        function updateStars(rating) {
+            stars.forEach((star, index) => {
+                if (index < rating) {
+                    star.classList.remove('text-slate-600');
+                    star.classList.add('text-cyan-400');
+                } else {
+                    star.classList.remove('text-cyan-400');
+                    star.classList.add('text-slate-600');
+                }
+            });
+        }
+
+        // --- FORM REAL-TIME VALIDATION LOGIC ---
+        const form = document.getElementById('feedback-form');
+        const alertBox = document.getElementById('success-alert');
+        const submitBtn = document.getElementById('submit-btn');
+        const inputs = form.querySelectorAll('input, textarea');
+        const nameRegex = /^[A-Za-z\s]+$/;
+        const emailRegex = /^[a-zA-Z0-9+_.-]+@[a-zA-Z0-9.-]+$/;
+
+        function validateInput(input) {
+            const errorElement = document.getElementById(`${input.id}-error`);
+            let isValid = true;
+            switch(input.id) {
+                case 'name':
+                    if (input.value.trim() === '' || !nameRegex.test(input.value)) isValid = false;
+                    break;
+                case 'email':
+                    if (input.value.trim() === '' || !emailRegex.test(input.value)) isValid = false;
+                    break;
+                case 'message':
+                    if (input.value.trim() === '' || input.value.trim().length < 10) isValid = false;
+                    break;
+            }
+            if (isValid) {
+                input.classList.remove('invalid');
+                input.classList.add('valid');
+                errorElement.classList.add('hidden');
+            } else {
+                input.classList.remove('valid');
+                input.classList.add('invalid');
+                errorElement.classList.remove('hidden');
+            }
+            return isValid;
+        }
+
+        inputs.forEach(input => {
+            input.addEventListener('input', () => validateInput(input));
+            input.addEventListener('blur', () => validateInput(input));
+        });
+
+        function checkFormValidity() {
+            let isFormValid = true;
+            inputs.forEach(input => {
+                if (!validateInput(input)) isFormValid = false;
+            });
+            const ratingErrorElement = document.getElementById('rating-error');
+            if (currentRating === 0) {
+                ratingErrorElement.classList.remove('hidden');
+                isFormValid = false;
+            } else {
+                ratingErrorElement.classList.add('hidden');
+            }
+            return isFormValid;
+        }
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const isFormValid = checkFormValidity();
+            if (isFormValid) {
+                alertBox.classList.remove('hidden');
+                submitBtn.disabled = true;
+                form.reset();
+                currentRating = 0;
+                updateStars(0);
+                inputs.forEach(input => input.classList.remove('valid', 'invalid'));
+                setTimeout(() => {
+                    alertBox.classList.add('hidden');
+                    submitBtn.disabled = false;
+                }, 5000);
+            }
+        });
+    </script>
+    </body>
+</html>
